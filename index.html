@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر ريست VIP — إحالات ومكافآت وخدمات رقمية</title>
+  <style>
+    :root {
+      --bg-dark: #04050b;
+      --bg-card: rgba(16, 20, 38, 0.94);
+      --gold: #ffd25a;
+      --emerald: #10b981;
+      --purple: #8b5cf6;
+      --pink: #ec4899;
+      --cyan: #38bdf8;
+      --crimson: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border-gold: rgba(255, 210, 90, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      -webkit-tap-highlight-color: rgba(255, 210, 90, 0.25);
+    }
+
+    button, .btn, .choice-chip, .tier-btn, .nav-item, .copy-chip, .upload-dropzone {
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-dark);
+      color: var(--text);
+      padding-bottom: 106px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .vip-animated-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(139, 92, 246, 0.36), transparent 46%),
+        radial-gradient(circle at 85% 15%, rgba(255, 210, 90, 0.3), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.22), transparent 50%),
+        #04050b;
+    }
+
+    .vip-particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(145deg, rgba(38, 28, 76, 0.97), rgba(9, 12, 24, 0.98));
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.78);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ffe38e, #7c3aed 55%, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #fff3c4, #ffd25a, #d8b4fe, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .vip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(90deg, rgba(255, 210, 90, 0.28), rgba(139, 92, 246, 0.36));
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    .vip-ticker-wrap {
+      overflow: hidden;
+      background: rgba(9, 13, 25, 0.92);
+      border: 1px solid rgba(255, 210, 90, 0.34);
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .vip-ticker-track {
+      display: inline-block;
+      animation: tickerSlide 22s linear infinite;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fde68a;
+    }
+
+    @keyframes tickerSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .promo-banner-vip {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(139, 92, 246, 0.24), rgba(255, 210, 90, 0.2));
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+    }
+
+    .card-vip {
+      background: linear-gradient(160deg, rgba(33, 26, 64, 0.97), rgba(11, 14, 26, 0.99));
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.65);
+    }
+
+    h2, h3 {
+      margin-bottom: 10px;
+    }
+
+    .gold-text { color: var(--gold); }
+    .emerald-text { color: var(--emerald); }
+    .purple-text { color: #c084fc; }
+    .cyan-text { color: var(--cyan); }
+    .pink-text { color: #f472b6; }
+
+    .rainbow-title {
+      background: linear-gradient(90deg, #ffe58f, #34d399, #38bdf8, #d8b4fe, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #f1f5f9;
+      margin: 10px 0 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(7, 10, 19, 0.96);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(255, 210, 90, 0.22);
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 15px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      opacity: 0.85;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fff0b3, #ffd25a, #c98910);
+      color: #080a0f;
+      box-shadow: 0 8px 24px rgba(245, 185, 44, 0.35);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #34d399, #10b981, #047857);
+      color: #ffffff;
+    }
+
+    .btn-vip {
+      background: linear-gradient(135deg, #c084fc, #7c3aed 55%, #ec4899);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.38);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 210, 90, 0.35);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .choice-chip {
+      padding: 11px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(8, 11, 20, 0.85);
+      color: #cbd5e1;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .choice-chip.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(255, 210, 90, 0.22));
+      color: var(--gold);
+    }
+
+    .balance-box {
+      background: linear-gradient(135deg, rgba(255, 210, 90, 0.2), rgba(139, 92, 246, 0.2), rgba(16, 185, 129, 0.15));
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .balance-amount {
+      font-size: 29px;
+      font-weight: 900;
+      color: var(--emerald);
+      margin: 8px 0 12px;
+    }
+
+    .rank-box {
+      background: rgba(8, 12, 24, 0.88);
+      border: 1px solid rgba(192, 132, 252, 0.38);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .rank-bar-bg {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .rank-bar-fill {
+      height: 100%;
+      width: 15%;
+      background: linear-gradient(90deg, var(--gold), var(--emerald), #38bdf8);
+      transition: width 0.3s ease;
+    }
+
+    .ref-code-box {
+      background: rgba(6, 9, 18, 0.88);
+      border: 1.5px dashed var(--gold);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .ref-code-value {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin: 6px 0 10px;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .stat-tile {
+      background: rgba(8, 12, 24, 0.85);
+      border: 1px solid rgba(255, 210, 90, 0.25);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--emerald);
+      margin-top: 4px;
+    }
+
+    .wallet-vip-card {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(255, 210, 90, 0.18), rgba(16, 185, 129, 0.16));
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 16px;
+      margin: 12px 0 14px;
+    }
+
+    .wallet-visual {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .wallet-icon-orb {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ffd25a, #7c3aed, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .gateway-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(6, 9, 17, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .copy-chip {
+      background: rgba(255, 210, 90, 0.22);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .upload-dropzone {
+      display: block;
+      margin-top: 8px;
+      padding: 16px 14px;
+      border-radius: 16px;
+      border: 1.5px dashed rgba(255, 210, 90, 0.58);
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.16), rgba(16, 185, 129, 0.1));
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .receipt-preview {
+      width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+      border-radius: 14px;
+      margin-top: 10px;
+      border: 1px solid var(--border-gold);
+      background: #060912;
+    }
+
+    .product-card {
+      background: linear-gradient(165deg, rgba(28, 27, 58, 0.96), rgba(9, 12, 22, 0.98));
+      border: 1px solid rgba(255, 210, 90, 0.38);
+      border-radius: 22px;
+      padding: 15px;
+      margin-bottom: 16px;
+    }
+
+    .product-banner {
+      width: 100%;
+      height: 176px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 210, 90, 0.4);
+      background: #090d18;
+    }
+
+    .product-banner svg,
+    .product-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tier-btn {
+      padding: 10px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .tier-btn.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(255, 210, 90, 0.26), rgba(139, 92, 246, 0.24));
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .ai-chat-box {
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(6, 9, 18, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ai-msg {
+      padding: 10px 13px;
+      border-radius: 15px;
+      font-size: 13px;
+      line-height: 1.6;
+      max-width: 92%;
+      white-space: pre-line;
+    }
+
+    .ai-msg-bot {
+      align-self: flex-start;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(192, 132, 252, 0.36);
+      color: #f8fafc;
+    }
+
+    .ai-msg-user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(255, 210, 90, 0.24), rgba(245, 158, 11, 0.16));
+      border: 1px solid rgba(255, 210, 90, 0.42);
+      color: #fff3c4;
+      font-weight: 700;
+    }
+
+    .ai-msg-refusal {
+      align-self: flex-start;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.52);
+      color: #fecaca;
+      font-weight: 700;
+    }
+
+    .ticket-card, .tx-item {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .order-box {
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px dashed var(--gold);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .order-code {
+      font-size: 21px;
+      letter-spacing: 2px;
+      font-weight: 900;
+      color: var(--gold);
+      margin: 8px 0;
+    }
+
+    .processing-ring {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--gold), var(--purple), var(--emerald), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: vipSpin 1.1s linear infinite;
+    }
+
+    .processing-inner {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: #0d1224;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    @keyframes vipSpin { to { transform: rotate(360deg); } }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 14px;
+      border: 1px solid rgba(255, 210, 90, 0.28);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--purple), var(--emerald));
+      transition: width 0.25s ease;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(8, 11, 20, 0.98);
+      border-top: 1px solid var(--border-gold);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 60;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 12px;
+      min-width: 54px;
+    }
+
+    .nav-item.active {
+      color: var(--gold);
+      background: rgba(255, 210, 90, 0.16);
+      font-weight: 900;
+    }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10172b;
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      z-index: 250;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      max-width: 92%;
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, #1b1f42, #0b0f1c);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.8);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    a.tg-link {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="vip-animated-bg"></div>
+  <canvas id="vipParticlesCanvas" class="vip-particles-canvas"></canvas>
+  <div id="toast" class="toast hidden"></div>
+
+  <div class="container">
+    <!-- الهيدر VIP -->
+    <div class="brand-header">
+      <div class="brand-left">
+        <div class="logo-badge">👑</div>
+        <div>
+          <div class="row" style="justify-content:flex-start;gap:0;">
+            <span class="brand-title">متجر ريست</span>
+            <span class="vip-pill">✦ VIP PRO</span>
+          </div>
+          <div class="brand-sub"><span class="cyan-text">خدمات رقمية فاخرة</span> • <span class="gold-text">الجنيه السوداني (SDG)</span></div>
+        </div>
+      </div>
+      <button id="topActionBtn" type="button" class="btn btn-outline" style="width:auto;min-height:38px;margin:0;padding:8px 12px;font-size:12px;" onclick="handleTopAction()">
+        دخول / حساب
+      </button>
+    </div>
+
+    <!-- شريط الإشعارات والانتشار VIP -->
+    <div class="vip-ticker-wrap">
+      <div id="vipTickerText" class="vip-ticker-track">
+        ✦ مكافأة إحالة فورية 7,000 SDG لكل شخص يسجل بكودك ويعمل إيداعاً بأكثر من 15,000 SDG ✦ إيداع ماي كاشي 401229900 باسم فضل الله ✦ تسليم سريع عبر @webroky ✦
+      </div>
+    </div>
+
+    <!-- بانر الانتشار ومكافأة الإحالة الفورية -->
+    <div class="promo-banner-vip">
+      <div class="row">
+        <strong class="gold-text" style="font-size:13px;">🚀 مكافأة إحالة كبرى: 7,000 SDG</strong>
+        <span class="emerald-text" style="font-size:11px;font-weight:900;">إيداع &gt; 15,000 SDG</span>
+      </div>
+      <p id="promoBannerDesc" class="muted" style="margin-top:4px;font-size:12px;">
+        شارك كود إحالتك مع أي شخص: إذا سجل بكودك وعمل إيداعاً بأكثر من <strong class="gold-text">15,000 SDG</strong> يصلك <strong class="emerald-text">7,000 SDG</strong> مباشرة.
+      </p>
+    </div>
+
+    <!-- شاشة التسجيل / الدخول VIP -->
+    <section id="authSection" class="card card-vip">
+      <div class="row" style="margin-bottom:12px;">
+        <button id="tabLogin" type="button" class="btn btn-gold" style="margin:0;" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+        <button id="tabSignup" type="button" class="btn btn-outline" style="margin:0;" onclick="switchAuthTab('signup')">إنشاء حساب جديد</button>
+      </div>
+
+      <h2 id="authHeading" class="rainbow-title" style="font-size:21px;margin-bottom:4px;">تسجيل الدخول VIP</h2>
+      <p class="muted" style="margin-bottom:8px;">
+        <span class="purple-text" style="font-weight:800;">سرعة • أمان • إحالات مربحة</span> — دخول فوري بدون رمز تحقق.
+      </p>
+
+      <form id="authForm" onsubmit="submitAuth(event); return false;">
+        <label class="cyan-text" for="authEmail">البريد الإلكتروني</label>
+        <input id="authEmail" type="email" placeholder="example@gmail.com" autocomplete="email" />
+
+        <div id="signupExtraFields" class="hidden">
+          <label class="gold-text" for="authName">الاسم الكامل</label>
+          <input id="authName" type="text" placeholder="اكتب اسمك الكامل" />
+
+          <label class="emerald-text" for="authReferralCode">كود إحالة شخص (اختياري)</label>
+          <input id="authReferralCode" type="text" placeholder="مثال: VIP-123456" style="text-transform:uppercase;" />
+        </div>
+
+        <label class="purple-text" for="authPassword">كلمة المرور</label>
+        <input id="authPassword" type="password" placeholder="••••••••" autocomplete="current-password" />
+
+        <div id="signupDemographics" class="hidden">
+          <label class="cyan-text">تاريخ الميلاد</label>
+          <div class="grid-3">
+            <input id="birthDay" type="number" min="1" max="31" placeholder="يوم" />
+            <input id="birthMonth" type="number" min="1" max="12" placeholder="شهر" />
+            <input id="birthYear" type="number" min="1950" max="2026" placeholder="سنة" />
+          </div>
+
+          <label class="gold-text">النوع</label>
+          <div class="grid-2">
+            <button id="genderMale" type="button" class="choice-chip active" onclick="selectGender('ذكر')">ذكر</button>
+            <button id="genderFemale" type="button" class="choice-chip" onclick="selectGender('أنثى')">أنثى</button>
+          </div>
+
+          <p class="muted" style="margin-top:10px;">
+            🎁 <span class="pink-text" style="font-weight:800;">هدية التسجيل لأول مرة:</span>
+            <strong class="emerald-text" id="welcomeBonusText">1,500</strong>
+            <span class="gold-text" style="font-weight:800;">جنيه سوداني</span>
+          </p>
+        </div>
+
+        <button id="authSubmitBtn" type="submit" class="btn btn-gold">دخول المتجر الآن</button>
+      </form>
+
+      <button type="button" class="btn btn-vip" onclick="openGooglePicker()">المتابعة عبر جوجل (Google VIP)</button>
+    </section>
+
+    <!-- شاشة الترحيب VIP -->
+    <section id="welcomeScreen" class="card card-vip hidden" style="text-align:center;padding:28px 18px;">
+      <div style="font-size:54px;margin-bottom:10px;">👑✨</div>
+      <div class="vip-pill" style="margin:0 auto 10px;">✦ ROYAL VIP ACCESS</div>
+      <h2 class="rainbow-title">أهلاً بك في متجر ريست</h2>
+      <p class="muted" style="margin-bottom:14px;">
+        مرحباً <strong class="gold-text" id="welcomeUserName"></strong> — <span class="cyan-text">تجربة VIP فاخرة ومضمونة</span>.
+      </p>
+      <div class="balance-box">
+        <div class="purple-text" style="font-weight:700;">رصيدك الحالي</div>
+        <div class="balance-amount" style="margin-bottom:0;" id="welcomeBalance">0 SDG</div>
+      </div>
+      <button type="button" class="btn btn-gold" onclick="enterMainApp()">دخول المتجر VIP الآن</button>
+    </section>
+
+    <!-- التطبيق الرئيسي بعد الدخول -->
+    <main id="mainApp" class="hidden">
+      <!-- تبويب 1: الرئيسية والمنتجات -->
+      <section id="tab-home">
+        <div class="balance-box">
+          <div class="row">
+            <div>
+              <div class="muted">مرحباً، <strong class="gold-text" id="userDisplayName"></strong> <span class="vip-pill">VIP</span></div>
+              <div class="cyan-text" id="userDisplayEmail" style="font-size:12px;margin-top:2px;"></div>
+            </div>
+            <span class="emerald-text" style="font-weight:900;font-size:13px;">● نشط VIP</span>
+          </div>
+          <div class="balance-amount" id="homeBalance">0 SDG</div>
+          <div class="grid-3">
+            <button type="button" class="btn btn-emerald" style="margin:0;padding:10px 8px;font-size:12px;" onclick="switchNav('deposit')">إيداع (ماي كاشي)</button>
+            <button type="button" class="btn btn-gold" style="margin:0;padding:10px 8px;font-size:12px;" onclick="switchNav('referral')">🤝 الإحالات</button>
+            <button type="button" class="btn btn-vip" style="margin:0;padding:10px 8px;font-size:12px;" onclick="switchNav('gift')">🎁 هدايا</button>
+          </div>
+        </div>
+
+        <h3 class="rainbow-title" style="font-size:19px;margin-bottom:10px;">✦ واجهة منتجات VIP</h3>
+        <div id="productsContainer"></div>
+      </section>
+
+      <!-- تبويب 2: الإيداع عبر ماي كاشي VIP -->
+      <section id="tab-deposit" class="hidden">
+        <div class="card card-vip">
+          <h3 class="rainbow-title" style="font-size:19px;">✦ وجهة الإيداع VIP — ماي كاشي</h3>
+          <p class="muted">حوّل المبلغ <span class="gold-text" style="font-weight:800;">بالجنيه السوداني</span> ثم ارفع صورة الإشعار لتأكيد إيداعك.</p>
+
+          <div class="wallet-vip-card">
+            <div class="wallet-visual">
+              <div class="wallet-icon-orb">💳</div>
+              <div>
+                <div class="gold-text" style="font-size:16px;font-weight:900;">محفظة ماي كاشي VIP</div>
+                <div class="emerald-text" style="font-size:12px;font-weight:800;">● استقبال فوري للمبالغ</div>
+              </div>
+            </div>
+
+            <div class="gateway-row">
+              <div>
+                <span class="cyan-text">رقم الحساب:</span>
+                <strong class="gold-text" style="font-size:15px;margin-right:6px;">401229900</strong>
+              </div>
+              <button type="button" class="copy-chip" onclick="copyTextValue('401229900', 'تم نسخ رقم الحساب')">نسخ</button>
+            </div>
+
+            <div class="gateway-row">
+              <div>
+                <span class="purple-text">اسم المستفيد:</span>
+                <strong class="cyan-text" style="margin-right:6px;">فضل الله</strong>
+              </div>
+              <span class="emerald-text" style="font-size:12px;font-weight:800;">معتمد</span>
+            </div>
+
+            <div class="gateway-row">
+              <div>
+                <span class="pink-text">الحد الأدنى للإيداع:</span>
+                <strong class="emerald-text" style="margin-right:6px;" id="minDepositLabel">2,500</strong>
+                <span class="gold-text" style="font-size:12px;font-weight:900;">SDG</span>
+              </div>
+              <span class="purple-text" style="font-size:12px;font-weight:800;">جنيه سوداني</span>
+            </div>
+          </div>
+
+          <label class="gold-text">المبلغ المرسل (بالجنيه السوداني)</label>
+          <input id="depositAmount" type="number" min="1" placeholder="مثال: 20000" />
+
+          <label class="cyan-text">رفع صورة إشعار الإيداع</label>
+          <label class="upload-dropzone" for="depositReceiptFile">
+            <div style="font-size:28px;margin-bottom:6px;">📸✨</div>
+            <div class="gold-text" style="font-weight:900;font-size:14px;" id="uploadFileNameText">اضغط هنا لاختيار صورة الإشعار</div>
+            <div class="muted" style="font-size:12px;margin-top:4px;">يدعم جميع صور الإيصال (JPG / PNG / WEBP)</div>
+          </label>
+          <input id="depositReceiptFile" type="file" accept="image/*" class="hidden" onchange="handleReceiptFileChange(this)" />
+          <img id="receiptPreviewImg" class="receipt-preview hidden" alt="معاينة الإشعار" />
+
+          <button type="button" class="btn btn-emerald" onclick="submitDepositRequest()">إرسال طلب الإيداع VIP</button>
+        </div>
+
+        <div class="card card-vip">
+          <h3 class="gold-text">سجل طلبات الإيداع الخاصة بك</h3>
+          <div id="myDepositsList"></div>
+        </div>
+      </section>
+
+      <!-- تبويب 3: نظام الإحالات ومكافأة 7,000 SDG -->
+      <section id="tab-referral" class="hidden">
+        <div class="card card-vip">
+          <div class="row">
+            <h3 class="rainbow-title" style="margin:0;font-size:19px;">🤝 نظام الإحالة والانتشار VIP</h3>
+            <span class="vip-pill">+7,000 SDG</span>
+          </div>
+          <p class="muted" style="margin-top:6px;">
+            شارك كود إحالتك مع أصدقائك: كل شخص يسجل بكودك ويعمل إيداعاً بأكثر من <strong class="gold-text">15,000 SDG</strong> يصلك <strong class="emerald-text">7,000 SDG</strong> تلقائياً بعد قبول الإيداع.
+          </p>
+
+          <div class="ref-code-box">
+            <div class="cyan-text" style="font-size:12px;font-weight:800;">كود الإحالة الخاص بك</div>
+            <div id="myReferralCodeText" class="ref-code-value">---</div>
+            <div class="grid-3">
+              <button type="button" class="btn btn-gold" style="margin:0;padding:10px 6px;font-size:11px;" onclick="copyMyReferralCode()">نسخ الكود</button>
+              <button type="button" class="btn btn-vip" style="margin:0;padding:10px 6px;font-size:11px;" onclick="shareMyReferralInvite()">مشاركة الدعوة</button>
+              <button type="button" class="btn btn-emerald" style="margin:0;padding:10px 6px;font-size:11px;" onclick="copyTelegramPromoPost()">منشور تيليجرام</button>
+            </div>
+          </div>
+
+          <div class="rank-box">
+            <div class="row">
+              <span class="gold-text" style="font-size:12px;font-weight:900;">رتبة الانتشار: <span id="refRankLabel" class="emerald-text">مبتدئ VIP</span></span>
+              <span id="refRankProgressText" class="cyan-text" style="font-size:11px;font-weight:800;">0 / 3 إحالات</span>
+            </div>
+            <div class="rank-bar-bg">
+              <div id="refRankProgressBar" class="rank-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="stats-strip">
+            <div class="stat-tile">
+              <div class="muted" style="font-size:11px;">المُحالون</div>
+              <div id="refCountTotal" class="stat-num">0</div>
+            </div>
+            <div class="stat-tile">
+              <div class="muted" style="font-size:11px;">إيداع &gt; 15k</div>
+              <div id="refQualifiedTotal" class="stat-num">0</div>
+            </div>
+            <div class="stat-tile">
+              <div class="muted" style="font-size:11px;">أرباح الإحالة</div>
+              <div id="refEarningsTotal" class="stat-num">0 SDG</div>
+            </div>
+          </div>
+
+          <div id="referredByBanner" class="tx-item hidden" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card card-vip">
+          <h3 class="gold-text">الأشخاص المسجلون عبر كودك</h3>
+          <div id="myReferralsList"></div>
+        </div>
+      </section>
+
+      <!-- تبويب 4: الهدايا والسجل والدعم الذكي -->
+      <section id="tab-gift" class="hidden">
+        <div class="card card-vip">
+          <h3 class="rainbow-title" style="font-size:19px;">✦ استرداد كود هدية VIP</h3>
+          <p class="muted">أدخل كود الهدية لإضافة <span class="emerald-text" style="font-weight:800;">الرصيد الفوري</span> إلى محفظتك.</p>
+          <label class="gold-text">كود الهدية</label>
+          <input id="redeemCodeInput" type="text" placeholder="أدخل كود الهدية هنا" />
+          <button type="button" class="btn btn-gold" onclick="redeemGiftCode()">تفعيل الكود</button>
+        </div>
+
+        <div class="card card-vip">
+          <div class="row">
+            <h3 class="rainbow-title" style="margin:0;font-size:17px;">🤖 دعم الذكاء الاصطناعي وطلباتي</h3>
+            <span class="vip-pill">VIP AI</span>
+          </div>
+          <p class="muted" style="margin-top:6px;">
+            مطلع على جميع معلومات المتجر والأسعار والإحالات (7,000 SDG عند إيداع &gt; 15,000 SDG)، ويعرض طلباتك إذا تأخر الرد—ويرفض أي طلب غير قانوني بأسلوب واضح.
+          </p>
+
+          <div id="aiChatMessages" class="ai-chat-box"></div>
+
+          <div class="row">
+            <input id="aiChatInput" type="text" placeholder="اسأل المساعد الذكي أو اكتب طلبك..." onkeydown="if(event.key==='Enter') sendAiChatMessage()" />
+            <button type="button" class="btn btn-vip" style="width:auto;margin:0;padding:12px 15px;" onclick="sendAiChatMessage()">إرسال</button>
+          </div>
+
+          <label class="gold-text" style="margin-top:14px;">📌 تسجيل طلب متابعة إذا لم يردّوا عليك</label>
+          <input id="followUpOrderRef" type="text" placeholder="رقم الطلب أو اسم الخدمة" style="margin-bottom:8px;" />
+          <textarea id="followUpOrderDetails" rows="2" placeholder="اكتب تفاصيل طلبك ليظهر لك بوضوح..."></textarea>
+          <button type="button" class="btn btn-gold" onclick="submitFollowUpRequest()">عرض وحفظ طلبي</button>
+          <div id="myFollowUpTicketsList" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="card card-vip">
+          <h3 class="cyan-text">سجل المعاملات</h3>
+          <div id="transactionsList"></div>
+        </div>
+      </section>
+
+      <!-- قسم الإدارة السري -->
+      <section id="tab-admin" class="hidden">
+        <div id="adminDashboard" class="hidden">
+          <div class="card card-vip">
+            <div class="row">
+              <h3 class="rainbow-title" style="margin:0;font-size:18px;">إدارة متجر ريست VIP</h3>
+              <button type="button" class="btn btn-danger" style="width:auto;min-height:36px;margin:0;padding:6px 12px;font-size:12px;" onclick="handleTopAction()">خروج</button>
+            </div>
+          </div>
+
+          <div class="card card-vip">
+            <h3 class="gold-text">تعديل المبالغ والأسعار والإحالة (SDG)</h3>
+            <label>رسالة الشريط العلوي VIP</label>
+            <input id="cfgTickerText" type="text" />
+
+            <label>هدية التسجيل لأول مرة</label>
+            <input id="cfgWelcomeBonus" type="number" />
+
+            <label>الحد الأدنى للإيداع (ماي كاشي)</label>
+            <input id="cfgMinDeposit" type="number" />
+
+            <label>شرط الإيداع لمكافأة الإحالة (أكثر من)</label>
+            <input id="cfgReferralMinDeposit" type="number" />
+
+            <label>مكافأة الإحالة عند تحقق الشرط</label>
+            <input id="cfgReferralReward" type="number" />
+
+            <label>سعر أرقام تيليجرام</label>
+            <input id="cfgTgPrice" type="number" />
+
+            <label>سعر حساب جوجل بلاي أمريكي — الفضية</label>
+            <input id="cfgSilverPrice" type="number" />
+
+            <label>سعر حساب جوجل بلاي أمريكي — الذهبية</label>
+            <input id="cfgGoldPrice" type="number" />
+
+            <label>سعر حساب جوجل بلاي أمريكي — البلاتينية</label>
+            <input id="cfgPlatinumPrice" type="number" />
+
+            <button type="button" class="btn btn-emerald" onclick="saveAmountsConfig()">حفظ المبالغ والأسعار</button>
+          </div>
+
+          <div class="card card-vip">
+            <h3 class="gold-text">إضافة منتج جديد</h3>
+            <label>اسم المنتج</label>
+            <input id="newProdTitle" type="text" placeholder="اسم المنتج" />
+
+            <label>رابط صورة المنتج</label>
+            <input id="newProdImg" type="url" placeholder="https://example.com/image.png" />
+
+            <label>السعر بالجنيه السوداني</label>
+            <input id="newProdPrice" type="number" placeholder="25000" />
+
+            <button type="button" class="btn btn-gold" onclick="addNewProduct()">إضافة المنتج</button>
+          </div>
+
+          <div class="card card-vip">
+            <h3 class="gold-text">إنشاء كود هدية</h3>
+            <label>نص الكود (اختياري)</label>
+            <input id="giftCodeText" type="text" placeholder="مثال: REST-GIFT" />
+
+            <label>مبلغ الهدية (SDG)</label>
+            <input id="giftCodeAmount" type="number" placeholder="5000" />
+
+            <label>عدد الأشخاص المسموح لهم</label>
+            <input id="giftCodeMaxUsers" type="number" min="1" placeholder="10" />
+
+            <button type="button" class="btn btn-vip" onclick="createGiftCode()">إنشاء كود هدية</button>
+            <div id="adminGiftCodesList" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="card card-vip">
+            <h3 class="gold-text">طلبات المتابعة والعملاء</h3>
+            <div id="adminTicketsList"></div>
+          </div>
+
+          <div class="card card-vip">
+            <h3 class="gold-text">طلبات الإيداع</h3>
+            <div id="adminDepositsList"></div>
+          </div>
+
+          <div class="card card-vip">
+            <h3 class="gold-text">المستخدمون والأرصدة والإحالات</h3>
+            <div id="adminUsersList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- نافذة جاري الشراء لمدة 5 ثوانٍ VIP -->
+  <div id="processingModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="text-align:center;padding:26px 20px;">
+      <div class="vip-pill" style="margin:0 auto 12px;">✦ VIP PROCESSING</div>
+      <div class="processing-ring">
+        <div class="processing-inner" id="processingCountdown">5</div>
+      </div>
+      <h2 class="rainbow-title" style="font-size:22px;">جاري الشراء...</h2>
+      <p id="processingItemLabel" class="gold-text" style="font-size:14px;font-weight:900;margin-top:6px;"></p>
+      <p class="muted" style="margin-top:6px;">
+        <span class="cyan-text">يتم تجهيز طلبك وتأكيد العملية بكل أمان خلال</span>
+        <strong class="emerald-text" id="processingSecondsText">5 ثوانٍ</strong>
+      </p>
+      <div class="progress-track">
+        <div id="processingProgressBar" class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة اختيار حساب جوجل -->
+  <div id="googleModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 class="rainbow-title" style="font-size:18px;">✦ اختيار حساب جوجل VIP</h3>
+      <p class="muted" style="margin-bottom:10px;">اختر حسابك المحفوظ أو أدخل بريد جوجل الخاص بك للمتابعة.</p>
+      <div id="savedGoogleAccounts"></div>
+      <label class="gold-text">أو أدخل بريد جوجل</label>
+      <input id="customGoogleEmail" type="email" placeholder="yourname@gmail.com" />
+      <label class="cyan-text">الاسم الظاهر</label>
+      <input id="customGoogleName" type="text" placeholder="اسمك في جوجل" />
+      <label class="emerald-text">كود إحالة شخص (اختياري)</label>
+      <input id="customGoogleRefCode" type="text" placeholder="مثال: VIP-123456" style="text-transform:uppercase;" />
+      <div class="row" style="margin-top:12px;">
+        <button type="button" class="btn btn-outline" style="margin:0;" onclick="closeGooglePicker()">إلغاء</button>
+        <button type="button" class="btn btn-gold" style="margin:0;" onclick="confirmCustomGoogle()">متابعة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة نتيجة الشراء ("لقد فزت") أو التنبيه -->
+  <div id="resultModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="text-align:center;">
+      <div id="resultIcon" style="font-size:48px;margin-bottom:8px;">🏆</div>
+      <h2 id="resultTitle" class="rainbow-title" style="font-size:22px;">لقد فزت</h2>
+      <p id="resultBody" class="muted" style="margin:10px 0;"></p>
+      <div id="resultOrderBox" class="order-box hidden">
+        <div class="cyan-text" style="font-size:12px;font-weight:800;">رقم الطلب الخاص بك</div>
+        <div id="resultOrderNumber" class="order-code"></div>
+        <div class="muted">اكتب رقم الطلب عند التواصل مع حساب التلجرام لتسليم حسابك:</div>
+        <a id="tgContactBtn" class="tg-link" href="https://t.me/webroky" target="_blank" rel="noopener noreferrer">
+          تواصل مع @webroky على تيليجرام
+        </a>
+      </div>
+      <div id="resultDepositCta" class="hidden">
+        <button type="button" class="btn btn-emerald" onclick="goDepositFromModal()">إجراء إيداع الآن</button>
+      </div>
+      <button type="button" class="btn btn-outline" onclick="closeResultModal()">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- شريط التنقل السفلي -->
+  <nav id="bottomNav" class="bottom-nav hidden">
+    <button id="nav-home" type="button" class="nav-item active" onclick="switchNav('home')">
+      <span>👑</span>
+      <span>الرئيسية</span>
+    </button>
+    <button id="nav-deposit" type="button" class="nav-item" onclick="switchNav('deposit')">
+      <span>💎</span>
+      <span>الإيداع</span>
+    </button>
+    <button id="nav-referral" type="button" class="nav-item" onclick="switchNav('referral')">
+      <span>🤝</span>
+      <span>الإحالات</span>
+    </button>
+    <button id="nav-gift" type="button" class="nav-item" onclick="switchNav('gift')">
+      <span>🎁</span>
+      <span>الهدايا</span>
+    </button>
+    <button id="nav-admin" type="button" class="nav-item hidden" onclick="switchNav('admin')">
+      <span>⚙️</span>
+      <span>الإدارة</span>
+    </button>
+  </nav>
+
+  <script>
+    const ADMIN_EMAIL = "k0127898692@gmail.com";
+    const ADMIN_PASS = "yk8krmvt";
+    const TELEGRAM_AGENT = "webroky";
+    const STORAGE_KEY = "rest_store_sdg_ref_v3";
+    let memoryFallbackState = null;
+
+    function showToast(msg) {
+      try {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.add("hidden"), 3200);
+      } catch (_) {}
+    }
+
+    window.addEventListener("error", function (event) {
+      const info = event && event.message ? event.message : "خطأ غير متوقع";
+      showToast("تنبيه نظام: " + info);
+    });
+
+    (function initVipParticles() {
+      try {
+        const canvas = document.getElementById("vipParticlesCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        let width = (canvas.width = window.innerWidth || 360);
+        let height = (canvas.height = window.innerHeight || 640);
+
+        window.addEventListener("resize", () => {
+          width = canvas.width = window.innerWidth || 360;
+          height = canvas.height = window.innerHeight || 640;
+        });
+
+        const colors = ["rgba(255, 210, 90, 0.5)", "rgba(192, 132, 252, 0.45)", "rgba(52, 211, 153, 0.45)"];
+        const dots = Array.from({ length: 18 }, (_, idx) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.5 + Math.random() * 2.2,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -0.2 - Math.random() * 0.35,
+          color: colors[idx % colors.length]
+        }));
+
+        function draw() {
+          ctx.clearRect(0, 0, width, height);
+          dots.forEach(d => {
+            d.x += d.vx;
+            d.y += d.vy;
+            if (d.y < -10) d.y = height + 10;
+            if (d.x < -10) d.x = width + 10;
+            if (d.x > width + 10) d.x = -10;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            ctx.fillStyle = d.color;
+            ctx.fill();
+          });
+          requestAnimationFrame(draw);
+        }
+        draw();
+      } catch (_) {}
+    })();
+
+    const SVG_TG_VIP = `
+      <svg viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="tgVipBg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#060916"/>
+            <stop offset="50%" stop-color="#1d143d"/>
+            <stop offset="100%" stop-color="#071224"/>
+          </linearGradient>
+          <linearGradient id="vipGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff0b3"/>
+            <stop offset="55%" stop-color="#ffd25a"/>
+            <stop offset="100%" stop-color="#b57a0d"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="350" fill="url(#tgVipBg)"/>
+        <circle cx="400" cy="175" r="105" fill="rgba(139, 92, 246, 0.2)" stroke="url(#vipGoldGrad)" stroke-width="2.5"/>
+        <polygon points="348,177 464,121 425,239 395,197" fill="#38bdf8"/>
+        <path d="M372 74 L385 50 L400 68 L415 50 L428 74 L421 89 L379 89 Z" fill="url(#vipGoldGrad)"/>
+        <text x="400" y="295" fill="#ffd25a" font-size="22" font-weight="bold" text-anchor="middle">👑 VIP • أرقام تيليجرام</text>
+      </svg>
+    `;
+
+    const SVG_GP_VIP = `
+      <svg viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gpVipBg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#080615"/>
+            <stop offset="50%" stop-color="#241342"/>
+            <stop offset="100%" stop-color="#070c18"/>
+          </linearGradient>
+          <linearGradient id="gpGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff0b3"/>
+            <stop offset="55%" stop-color="#ffd25a"/>
+            <stop offset="100%" stop-color="#b57a0d"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="350" fill="url(#gpVipBg)"/>
+        <rect x="314" y="96" width="172" height="158" rx="34" fill="rgba(13, 17, 34, 0.88)" stroke="url(#gpGoldGrad)" stroke-width="2.5"/>
+        <polygon points="368,128 448,175 368,222" fill="#10b981"/>
+        <path d="M372 70 L385 46 L400 64 L415 46 L428 70 L421 85 L379 85 Z" fill="url(#gpGoldGrad)"/>
+        <text x="400" y="295" fill="#ffd25a" font-size="22" font-weight="bold" text-anchor="middle">👑 VIP • GOOGLE PLAY US</text>
+      </svg>
+    `;
+
+    function makeCustomVipSvg(title, priceText) {
+      const safeTitle = String(title || "منتج VIP").replace(/[<>&"]/g, "");
+      const safePrice = String(priceText || "").replace(/[<>&"]/g, "");
+      return `
+        <svg viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="350" fill="#0d1124"/>
+          <text x="400" y="162" fill="#ffd25a" font-size="30" font-weight="bold" text-anchor="middle">${safeTitle}</text>
+          <text x="400" y="212" fill="#34d399" font-size="24" font-weight="bold" text-anchor="middle">${safePrice}</text>
+        </svg>
+      `;
+    }
+
+    const defaultState = {
+      config: {
+        tickerText: "✦ مكافأة إحالة فورية 7,000 SDG لكل شخص يسجل بكودك ويعمل إيداعاً بأكثر من 15,000 SDG ✦ إيداع ماي كاشي 401229900 باسم فضل الله ✦ تسليم سريع عبر @webroky ✦",
+        welcomeBonus: 1500,
+        minDeposit: 2500,
+        referralMinDeposit: 15000,
+        referralReward: 7000,
+        tgPrice: 25000,
+        gpTiers: {
+          silver: { label: "الفضية", price: 25000 },
+          gold: { label: "الذهبية", price: 65000 },
+          platinum: { label: "البلاتينية", price: 115000 }
+        }
+      },
+      products: [
+        {
+          id: "prod-tg-numbers",
+          type: "tg",
+          title: "أرقام تيليجرام",
+          image: "",
+          price: 25000
+        },
+        {
+          id: "prod-google-play-us",
+          type: "google_play_us",
+          title: "حسابات جوجل بلاي أمريكي",
+          image: "",
+          selectedTier: "silver"
+        }
+      ],
+      users: [],
+      currentUserEmail: null,
+      deposits: [],
+      giftCodes: [],
+      transactions: [],
+      tickets: [],
+      aiMessages: [
+        {
+          role: "bot",
+          kind: "normal",
+          text: "أهلاً بك في دعم الذكاء الاصطناعي VIP! الإحالة تعطي 7,000 SDG لكل شخص يسجل بكودك ويعمل إيداعاً بأكثر من 15,000 SDG، وإيداع ماي كاشي على 401229900 باسم فضل الله."
+        }
+      ],
+      isAdminLoggedIn: false
+    };
+
+    function loadState() {
+      try {
+        const raw = window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : null;
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(defaultState)),
+          ...parsed,
+          config: {
+            ...JSON.parse(JSON.stringify(defaultState.config)),
+            ...(parsed.config || {}),
+            gpTiers: {
+              ...JSON.parse(JSON.stringify(defaultState.config.gpTiers)),
+              ...((parsed.config && parsed.config.gpTiers) || {})
+            }
+          }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    let state = loadState();
+    let authMode = "login";
+    let selectedGender = "ذكر";
+    let isPurchaseInProgress = false;
+
+    function saveState() {
+      memoryFallbackState = JSON.parse(JSON.stringify(state));
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+      } catch (_) {}
+    }
+
+    function formatSDG(num) {
+      return Number(num || 0).toLocaleString("en-US") + " SDG";
+    }
+
+    function copyTextValue(val, msg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).catch(() => {});
+        }
+      } catch (_) {}
+      showToast(msg || "تم النسخ");
+    }
+
+    function generateUniqueReferralCode() {
+      let code = "";
+      do {
+        code = "VIP-" + Math.floor(100000 + Math.random() * 900000);
+      } while (state.users.some(u => (u.referralCode || "").toUpperCase() === code));
+      return code;
+    }
+
+    function ensureUserReferralFields(user) {
+      if (!user) return;
+      if (!user.referralCode) user.referralCode = generateUniqueReferralCode();
+      if (typeof user.referralEarnings !== "number") user.referralEarnings = 0;
+      if (!Array.isArray(user.referrals)) user.referrals = [];
+    }
+
+    function getCurrentUser() {
+      if (!state.currentUserEmail) return null;
+      const u = state.users.find(x => x.email.toLowerCase() === state.currentUserEmail.toLowerCase()) || null;
+      if (u) ensureUserReferralFields(u);
+      return u;
+    }
+
+    function attachReferralToNewUser(newUser, rawRefCode) {
+      ensureUserReferralFields(newUser);
+      const cleanCode = String(rawRefCode || "").trim().toUpperCase();
+      if (!cleanCode) return null;
+      if (cleanCode === newUser.referralCode.toUpperCase()) return null;
+
+      const referrer = state.users.find(u => (u.referralCode || "").toUpperCase() === cleanCode);
+      if (!referrer) return null;
+
+      ensureUserReferralFields(referrer);
+      newUser.referredByCode = referrer.referralCode;
+      newUser.referredByEmail = referrer.email;
+
+      const exists = referrer.referrals.some(r => r.email.toLowerCase() === newUser.email.toLowerCase());
+      if (!exists) {
+        referrer.referrals.unshift({
+          email: newUser.email,
+          name: newUser.name,
+          joinedAt: new Date().toLocaleString("ar-EG"),
+          rewardClaimed: false,
+          rewardAmount: 0
+        });
+      }
+      return referrer;
+    }
+
+    function processReferralDepositReward(depositorEmail, depositAmount) {
+      const minRefDep = Number(state.config.referralMinDeposit || 15000);
+      const rewardAmt = Number(state.config.referralReward || 7000);
+      if (Number(depositAmount) <= minRefDep) return;
+
+      const depositor = state.users.find(u => u.email.toLowerCase() === depositorEmail.toLowerCase());
+      if (!depositor || !depositor.referredByEmail) return;
+
+      const referrer = state.users.find(u => u.email.toLowerCase() === depositor.referredByEmail.toLowerCase());
+      if (!referrer) return;
+
+      ensureUserReferralFields(referrer);
+      const refRecord = referrer.referrals.find(r => r.email.toLowerCase() === depositor.email.toLowerCase());
+      if (!refRecord || refRecord.rewardClaimed) return;
+
+      refRecord.rewardClaimed = true;
+      refRecord.rewardAmount = rewardAmt;
+      refRecord.depositAmount = Number(depositAmount);
+      referrer.balance = Number(referrer.balance || 0) + rewardAmt;
+      referrer.referralEarnings = Number(referrer.referralEarnings || 0) + rewardAmt;
+
+      state.transactions.unshift({
+        id: "REF-" + Date.now(),
+        userEmail: referrer.email,
+        type: "مكافأة إحالة VIP",
+        amount: rewardAmt,
+        direction: "+",
+        details: `إيداع المُحال (${depositor.name}) بقيمة ${formatSDG(depositAmount)} (> ${minRefDep.toLocaleString("en-US")} SDG)`,
+        date: new Date().toLocaleString("ar-EG")
+      });
+    }
+
+    function copyMyReferralCode() {
+      const user = getCurrentUser();
+      if (!user) return;
+      copyTextValue(user.referralCode, "تم نسخ كود الإحالة الخاص بك");
+    }
+
+    function shareMyReferralInvite() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const inviteText = `سجّل في متجر ريست VIP باستخدام كود الإحالة الخاص بي: ${user.referralCode} — وعند إيداعك بأكثر من ${Number(state.config.referralMinDeposit || 15000).toLocaleString("en-US")} SDG أستفيد بمكافأة ${Number(state.config.referralReward || 7000).toLocaleString("en-US")} SDG!`;
+      if (navigator.share) {
+        navigator.share({ title: "دعوة متجر ريست VIP", text: inviteText }).catch(() => {});
+      } else {
+        copyTextValue(inviteText, "تم نسخ رسالة الدعوة للمشاركة");
+      }
+    }
+
+    function copyTelegramPromoPost() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const tgPost = `👑 متجر ريست VIP — خدمات رقمية فاخرة
+🎁 هدية تسجيل فورية + مكافآت إحالة
+🔑 كود الإحالة الخاص بي: ${user.referralCode}
+💎 عند إيداعك بأكثر من ${Number(state.config.referralMinDeposit || 15000).toLocaleString("en-US")} SDG عبر ماي كاشي أحصل على ${Number(state.config.referralReward || 7000).toLocaleString("en-US")} SDG!`;
+      copyTextValue(tgPost, "تم نسخ منشور تيليجرام الجاهز");
+    }
+
+    function isIllegalOrHarmfulRequest(text) {
+      const lower = String(text || "").toLowerCase();
+      const forbiddenPatterns = [
+        "اختراق", "تهكير", "هكر", "سرقة", "احتيال", "نصب", "تزوير",
+        "غسيل اموال", "غسيل أموال", "مخدرات", "سلاح", "متفجرات",
+        "hack", "crack", "carding", "fraud", "steal", "ddos", "malware"
+      ];
+      return forbiddenPatterns.some(k => lower.includes(k));
+    }
+
+    function generateAiReply(rawInput) {
+      const text = String(rawInput || "").trim();
+      const lower = text.toLowerCase();
+      const user = getCurrentUser();
+
+      if (isIllegalOrHarmfulRequest(text)) {
+        return {
+          kind: "refusal",
+          text: "ما أقدر أنفّذ هذا الطلب لأنه غير قانوني أو يضر بالأمان والأنظمة. هل تريد مساعدتك في طلب نظامي داخل متجر ريست VIP مثل الإيداع، أو كود الإحالة، أو شراء المنتجات، أو متابعة طلبك؟"
+        };
+      }
+
+      const cfg = state.config;
+      if (lower.includes("احالة") || lower.includes("إحالة") || lower.includes("كود") || lower.includes("7000") || lower.includes("15000")) {
+        return {
+          kind: "normal",
+          text: `نظام الإحالة في متجر ريست VIP:
+• كل مستخدم يملك كود إحالة خاصاً به من قسم «الإحالات».
+• إذا سجل شخص بكودك وعمل إيداعاً بأكثر من ${formatSDG(cfg.referralMinDeposit)} وتم قبوله، تحصل على مكافأة ${formatSDG(cfg.referralReward)} مباشرة.`
+        };
+      }
+
+      if (lower.includes("ماي كاشي") || lower.includes("ايداع") || lower.includes("إيداع")) {
+        return {
+          kind: "normal",
+          text: `معلومات الإيداع:
+• المحفظة: ماي كاشي
+• رقم الحساب: 401229900
+• اسم المستفيد: فضل الله
+• الحد الأدنى: ${formatSDG(cfg.minDeposit)}`
+        };
+      }
+
+      if (lower.includes("طلب") || lower.includes("مارد") || lower.includes("رد") || lower.includes("متابعة")) {
+        const myTickets = user ? state.tickets.filter(t => t.userEmail.toLowerCase() === user.email.toLowerCase()) : [];
+        const latest = myTickets[0];
+        const info = latest
+          ? `آخر طلب لك هو (${latest.ref}) بحالة: «${latest.status}» — «${latest.details}».`
+          : "لا يوجد طلب متابعة مسجل لك بعد.";
+        return {
+          kind: "normal",
+          text: `${info}
+يمكنك كتابة تفاصيل طلبك في خانة «تسجيل طلب متابعة» ليظهر أمامك، أو التواصل مع @webroky مع ذكر رقم الطلب.`
+        };
+      }
+
+      return {
+        kind: "normal",
+        text: `وصلت رسالتك بخصوص: «${text}». أنا مطلع على كل أنظمة المتجر وإيداع ماي كاشي (401229900 - فضل الله) ومكافأة الإحالة (${formatSDG(cfg.referralReward)} عند إيداع > ${formatSDG(cfg.referralMinDeposit)}).`
+      };
+    }
+
+    function sendAiChatMessage() {
+      const inputEl = document.getElementById("aiChatInput");
+      const text = inputEl.value.trim();
+      if (!text) {
+        showToast("اكتب رسالتك أو طلبك أولاً");
+        return;
+      }
+      state.aiMessages.push({ role: "user", kind: "normal", text });
+      const reply = generateAiReply(text);
+      state.aiMessages.push({ role: "bot", kind: reply.kind, text: reply.text });
+      inputEl.value = "";
+      saveState();
+      renderAiSection();
+    }
+
+    function submitFollowUpRequest() {
+      const user = getCurrentUser();
+      if (!user) {
+        showToast("سجل دخولك أولاً");
+        return;
+      }
+      const refInput = document.getElementById("followUpOrderRef").value.trim();
+      const detailsInput = document.getElementById("followUpOrderDetails").value.trim();
+      if (!detailsInput) {
+        showToast("يرجى كتابة تفاصيل طلبك");
+        return;
+      }
+      const ticket = {
+        id: "TKT-" + Date.now(),
+        ref: refInput || ("REQ-" + Math.floor(10000 + Math.random() * 90000)),
+        userEmail: user.email,
+        userName: user.name,
+        details: detailsInput,
+        status: "بانتظار الرد — معروض لك",
+        date: new Date().toLocaleString("ar-EG")
+      };
+      state.tickets.unshift(ticket);
+      state.aiMessages.push({
+        role: "bot",
+        kind: "normal",
+        text: `تم عرض طلبك (${ticket.ref}): «${ticket.details}». إذا لم يردّوا عليك بعد، يمكنك التواصل مع @webroky وإرفاق رقم الطلب (${ticket.ref}).`
+      });
+      document.getElementById("followUpOrderRef").value = "";
+      document.getElementById("followUpOrderDetails").value = "";
+      saveState();
+      renderAiSection();
+      renderAdmin();
+      showToast("تم حفظ وعرض طلبك");
+    }
+
+    function renderAiSection() {
+      const chatBox = document.getElementById("aiChatMessages");
+      if (chatBox) {
+        chatBox.innerHTML = "";
+        (state.aiMessages || []).forEach(m => {
+          const div = document.createElement("div");
+          div.className = m.role === "user"
+            ? "ai-msg ai-msg-user"
+            : (m.kind === "refusal" ? "ai-msg ai-msg-refusal" : "ai-msg ai-msg-bot");
+          div.textContent = m.text;
+          chatBox.appendChild(div);
+        });
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      const ticketsEl = document.getElementById("myFollowUpTicketsList");
+      if (!ticketsEl) return;
+      ticketsEl.innerHTML = "";
+      const user = getCurrentUser();
+      const mine = user
+        ? state.tickets.filter(t => t.userEmail.toLowerCase() === user.email.toLowerCase())
+        : state.tickets;
+
+      if (mine.length === 0) {
+        ticketsEl.innerHTML = `<p class="muted" style="margin-top:8px;">لا توجد طلبات متابعة معروضة حالياً.</p>`;
+        return;
+      }
+
+      mine.forEach(t => {
+        const div = document.createElement("div");
+        div.className = "ticket-card";
+        div.innerHTML = `
+          <div class="row">
+            <strong class="gold-text">طلب: ${t.ref}</strong>
+            <span class="cyan-text" style="font-size:11px;font-weight:800;">${t.status}</span>
+          </div>
+          <div style="margin-top:6px;color:#f1f5f9;">${t.details}</div>
+          <div class="row" style="margin-top:8px;">
+            <span class="muted" style="font-size:11px;">${t.date}</span>
+            <a class="copy-chip" style="text-decoration:none;" href="https://t.me/${TELEGRAM_AGENT}" target="_blank" rel="noopener noreferrer">تواصل @webroky</a>
+          </div>
+        `;
+        ticketsEl.appendChild(div);
+      });
+    }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      const isSignup = mode === "signup";
+      document.getElementById("tabLogin").className = !isSignup ? "btn btn-gold" : "btn btn-outline";
+      document.getElementById("tabLogin").style.margin = "0";
+      document.getElementById("tabSignup").className = isSignup ? "btn btn-gold" : "btn btn-outline";
+      document.getElementById("tabSignup").style.margin = "0";
+      document.getElementById("authHeading").textContent = isSignup ? "إنشاء حساب جديد VIP" : "تسجيل الدخول VIP";
+      document.getElementById("authSubmitBtn").textContent = isSignup ? "إنشاء الحساب" : "دخول المتجر الآن";
+      document.getElementById("signupExtraFields").classList.toggle("hidden", !isSignup);
+      document.getElementById("signupDemographics").classList.toggle("hidden", !isSignup);
+      document.getElementById("welcomeBonusText").textContent = Number(state.config.welcomeBonus).toLocaleString("en-US");
+    }
+
+    function selectGender(gender) {
+      selectedGender = gender;
+      document.getElementById("genderMale").classList.toggle("active", gender === "ذكر");
+      document.getElementById("genderFemale").classList.toggle("active", gender === "أنثى");
+    }
+
+    function submitAuth(ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      showToast("جاري معالجة الدخول...");
+
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value.trim();
+      const nameInput = document.getElementById("authName").value.trim();
+      const refCodeInput = document.getElementById("authReferralCode").value.trim();
+
+      if (!email || !email.includes("@")) {
+        showToast("يرجى إدخال بريد إلكتروني صحيح");
+        return;
+      }
+      if (!password) {
+        showToast("يرجى إدخال كلمة المرور");
+        return;
+      }
+
+      const isAdminCreds =
+        authMode === "login" &&
+        email.toLowerCase() === ADMIN_EMAIL.toLowerCase() &&
+        password === ADMIN_PASS;
+
+      if (isAdminCreds) {
+        state.isAdminLoggedIn = true;
+        let adminUser = state.users.find(u => u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+        if (!adminUser) {
+          adminUser = {
+            name: "متجر ريست VIP",
+            email: ADMIN_EMAIL,
+            balance: 0,
+            referralCode: "VIP-ADMIN01",
+            referralEarnings: 0,
+            referrals: [],
+            receivedWelcomeBonus: true,
+            createdAt: new Date().toLocaleString("ar-EG")
+          };
+          state.users.push(adminUser);
+        }
+        ensureUserReferralFields(adminUser);
+        state.currentUserEmail = adminUser.email;
+        saveState();
+        document.getElementById("authSection").classList.add("hidden");
+        document.getElementById("mainApp").classList.remove("hidden");
+        document.getElementById("bottomNav").classList.remove("hidden");
+        document.getElementById("nav-admin").classList.remove("hidden");
+        document.getElementById("topActionBtn").textContent = "خروج";
+        switchNav("admin");
+        renderAll();
+        showToast("تم دخول لوحة الإدارة بنجاح");
+        return;
+      }
+
+      const existing = state.users.find(u => u.email.toLowerCase() === email.toLowerCase());
+      if (authMode === "signup" && !existing && !nameInput) {
+        showToast("يرجى كتابة الاسم الكامل لإنشاء الحساب");
+        return;
+      }
+
+      let user = existing;
+      if (!user) {
+        const bonus = Number(state.config.welcomeBonus || 1500);
+        const d = document.getElementById("birthDay").value.trim();
+        const m = document.getElementById("birthMonth").value.trim();
+        const y = document.getElementById("birthYear").value.trim();
+        const birthDate = (d && m && y) ? `${d}/${m}/${y}` : "";
+
+        user = {
+          name: nameInput || email.split("@")[0],
+          email,
+          balance: bonus,
+          gender: selectedGender,
+          birthDate,
+          referralCode: generateUniqueReferralCode(),
+          referralEarnings: 0,
+          referrals: [],
+          receivedWelcomeBonus: true,
+          createdAt: new Date().toLocaleString("ar-EG")
+        };
+
+        const referrer = attachReferralToNewUser(user, refCodeInput);
+        state.users.push(user);
+
+        state.transactions.unshift({
+          id: "TX-" + Date.now(),
+          userEmail: user.email,
+          type: "هدية ترحيبية VIP",
+          amount: bonus,
+          direction: "+",
+          details: referrer
+            ? `هدية التسجيل + تسجيل عبر كود الإحالة (${referrer.referralCode})`
+            : "هدية التسجيل لأول مرة في متجر ريست",
+          date: new Date().toLocaleString("ar-EG")
+        });
+      } else {
+        ensureUserReferralFields(user);
+      }
+
+      state.isAdminLoggedIn = false;
+      state.currentUserEmail = user.email;
+      saveState();
+
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("welcomeUserName").textContent = user.name;
+      document.getElementById("welcomeBalance").textContent = formatSDG(user.balance);
+      document.getElementById("welcomeScreen").classList.remove("hidden");
+      showToast("تم الدخول بنجاح");
+    }
+
+    function openGooglePicker() {
+      const listEl = document.getElementById("savedGoogleAccounts");
+      listEl.innerHTML = "";
+
+      if (state.users.length === 0) {
+        listEl.innerHTML = `<p class="muted" style="margin-bottom:8px;">لا توجد حسابات محفوظة بعد؛ اكتب بريدك في جوجل بالأسفل.</p>`;
+      } else {
+        state.users.forEach(u => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-outline";
+          btn.style.textAlign = "right";
+          btn.style.marginTop = "6px";
+          btn.innerHTML = `<strong class="gold-text">${u.name}</strong><br><span class="cyan-text" style="font-size:12px;">${u.email}</span>`;
+          btn.onclick = () => completeGoogleLogin(u.email, u.name, "");
+          listEl.appendChild(btn);
+        });
+      }
+
+      document.getElementById("googleModal").classList.remove("hidden");
+    }
+
+    function closeGooglePicker() {
+      document.getElementById("googleModal").classList.add("hidden");
+    }
+
+    function confirmCustomGoogle() {
+      const email = document.getElementById("customGoogleEmail").value.trim();
+      const name = document.getElementById("customGoogleName").value.trim() || (email ? email.split("@")[0] : "");
+      const refCode = document.getElementById("customGoogleRefCode").value.trim();
+      if (!email || !email.includes("@")) {
+        showToast("أدخل بريد جوجل صحيح");
+        return;
+      }
+      completeGoogleLogin(email, name, refCode);
+    }
+
+    function completeGoogleLogin(email, name, refCode) {
+      let user = state.users.find(u => u.email.toLowerCase() === email.toLowerCase());
+      if (!user) {
+        const bonus = Number(state.config.welcomeBonus || 1500);
+        user = {
+          name: name || email.split("@")[0],
+          email,
+          balance: bonus,
+          referralCode: generateUniqueReferralCode(),
+          referralEarnings: 0,
+          referrals: [],
+          receivedWelcomeBonus: true,
+          createdAt: new Date().toLocaleString("ar-EG")
+        };
+        attachReferralToNewUser(user, refCode);
+        state.users.push(user);
+        state.transactions.unshift({
+          id: "TX-" + Date.now(),
+          userEmail: user.email,
+          type: "هدية ترحيبية VIP",
+          amount: bonus,
+          direction: "+",
+          details: "هدية التسجيل لأول مرة عبر جوجل",
+          date: new Date().toLocaleString("ar-EG")
+        });
+      } else {
+        ensureUserReferralFields(user);
+      }
+
+      state.isAdminLoggedIn = false;
+      state.currentUserEmail = user.email;
+      saveState();
+      closeGooglePicker();
+
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("welcomeUserName").textContent = user.name;
+      document.getElementById("welcomeBalance").textContent = formatSDG(user.balance);
+      document.getElementById("welcomeScreen").classList.remove("hidden");
+      showToast("تم الدخول عبر جوجل");
+    }
+
+    function enterMainApp() {
+      document.getElementById("welcomeScreen").classList.add("hidden");
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+      document.getElementById("bottomNav").classList.remove("hidden");
+      document.getElementById("nav-admin").classList.toggle("hidden", !state.isAdminLoggedIn);
+      document.getElementById("topActionBtn").textContent = "تسجيل خروج";
+      switchNav("home");
+      renderAll();
+    }
+
+    function handleTopAction() {
+      if (getCurrentUser() || state.isAdminLoggedIn) {
+        state.currentUserEmail = null;
+        state.isAdminLoggedIn = false;
+        saveState();
+        document.getElementById("mainApp").classList.add("hidden");
+        document.getElementById("bottomNav").classList.add("hidden");
+        document.getElementById("nav-admin").classList.add("hidden");
+        document.getElementById("welcomeScreen").classList.add("hidden");
+        document.getElementById("authSection").classList.remove("hidden");
+        document.getElementById("topActionBtn").textContent = "دخول / حساب";
+        showToast("تم تسجيل الخروج");
+      } else {
+        document.getElementById("authSection").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function switchNav(tab) {
+      if (tab === "admin" && !state.isAdminLoggedIn) tab = "home";
+      ["home", "deposit", "referral", "gift", "admin"].forEach(t => {
+        const sec = document.getElementById("tab-" + t);
+        const nav = document.getElementById("nav-" + t);
+        if (sec) sec.classList.toggle("hidden", t !== tab);
+        if (nav) nav.classList.toggle("active", t === tab);
+      });
+      renderAll();
+    }
+
+    function selectGpTier(prodId, tierKey) {
+      const prod = state.products.find(p => p.id === prodId);
+      if (prod) {
+        prod.selectedTier = tierKey;
+        saveState();
+        renderProducts();
+      }
+    }
+
+    function buyProduct(prodId) {
+      if (isPurchaseInProgress) return;
+      const user = getCurrentUser();
+      if (!user) {
+        showToast("سجل دخولك أولاً");
+        return;
+      }
+
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod) return;
+
+      let price = 0;
+      let itemLabel = prod.title;
+
+      if (prod.type === "google_play_us") {
+        const tierKey = prod.selectedTier || "silver";
+        const tierObj = state.config.gpTiers[tierKey] || state.config.gpTiers.silver;
+        price = Number(tierObj.price);
+        itemLabel = `${prod.title} (${tierObj.label})`;
+      } else {
+        price = prod.type === "tg" ? Number(state.config.tgPrice) : Number(prod.price);
+      }
+
+      if (Number(user.balance) < price) {
+        openResultModal({
+          isWin: false,
+          icon: "💎",
+          title: "رصيدك غير كافٍ",
+          body: "حبيبي اعمل ايداع",
+          showDepositBtn: true
+        });
+        return;
+      }
+
+      startFiveSecondPurchase(user.email, price, itemLabel);
+    }
+
+    function startFiveSecondPurchase(userEmail, price, itemLabel) {
+      isPurchaseInProgress = true;
+      const modalEl = document.getElementById("processingModal");
+      const countEl = document.getElementById("processingCountdown");
+      const secTextEl = document.getElementById("processingSecondsText");
+      const labelEl = document.getElementById("processingItemLabel");
+      const barEl = document.getElementById("processingProgressBar");
+
+      let secondsLeft = 5;
+      countEl.textContent = String(secondsLeft);
+      secTextEl.textContent = "5 ثوانٍ";
+      labelEl.textContent = `${itemLabel} — ${formatSDG(price)}`;
+      barEl.style.width = "20%";
+      modalEl.classList.remove("hidden");
+
+      const interval = setInterval(() => {
+        secondsLeft -= 1;
+        const elapsed = 5 - Math.max(0, secondsLeft);
+        barEl.style.width = `${Math.min(100, elapsed * 20)}%`;
+
+        if (secondsLeft > 0) {
+          countEl.textContent = String(secondsLeft);
+          secTextEl.textContent = secondsLeft === 1 ? "ثانية واحدة" : `${secondsLeft} ثوانٍ`;
+        } else {
+          clearInterval(interval);
+          barEl.style.width = "100%";
+          setTimeout(() => {
+            modalEl.classList.add("hidden");
+            finalizePurchase(userEmail, price, itemLabel);
+            isPurchaseInProgress = false;
+          }, 220);
+        }
+      }, 1000);
+    }
+
+    function finalizePurchase(userEmail, price, itemLabel) {
+      const user = state.users.find(u => u.email.toLowerCase() === userEmail.toLowerCase());
+      if (!user || Number(user.balance) < price) {
+        openResultModal({
+          isWin: false,
+          icon: "💎",
+          title: "رصيدك غير كافٍ",
+          body: "حبيبي اعمل ايداع",
+          showDepositBtn: true
+        });
+        return;
+      }
+
+      user.balance = Number(user.balance) - price;
+      const orderNumber = "ORD-" + Math.floor(100000 + Math.random() * 900000);
+
+      state.transactions.unshift({
+        id: orderNumber,
+        userEmail: user.email,
+        type: "شراء منتج VIP",
+        amount: price,
+        direction: "-",
+        details: `${itemLabel} — رقم الطلب: ${orderNumber}`,
+        date: new Date().toLocaleString("ar-EG")
+      });
+
+      state.tickets.unshift({
+        id: "TKT-" + Date.now(),
+        ref: orderNumber,
+        userEmail: user.email,
+        userName: user.name,
+        details: `طلب شراء: ${itemLabel} (${formatSDG(price)})`,
+        status: "تم إنشاء الطلب — بانتظار التسليم عبر @webroky",
+        date: new Date().toLocaleString("ar-EG")
+      });
+
+      saveState();
+      renderAll();
+
+      openResultModal({
+        isWin: true,
+        icon: "🏆",
+        title: "لقد فزت",
+        body: `تم خصم ${formatSDG(price)} مقابل (${itemLabel}).`,
+        orderNumber
+      });
+    }
+
+    function openResultModal({ isWin, icon, title, body, orderNumber = "", showDepositBtn = false }) {
+      document.getElementById("resultIcon").textContent = icon;
+      document.getElementById("resultTitle").textContent = title;
+      document.getElementById("resultBody").textContent = body;
+
+      const orderBox = document.getElementById("resultOrderBox");
+      if (isWin && orderNumber) {
+        document.getElementById("resultOrderNumber").textContent = orderNumber;
+        document.getElementById("tgContactBtn").href = `https://t.me/${TELEGRAM_AGENT}`;
+        orderBox.classList.remove("hidden");
+      } else {
+        orderBox.classList.add("hidden");
+      }
+
+      document.getElementById("resultDepositCta").classList.toggle("hidden", !showDepositBtn);
+      document.getElementById("resultModal").classList.remove("hidden");
+    }
+
+    function closeResultModal() {
+      document.getElementById("resultModal").classList.add("hidden");
+    }
+
+    function goDepositFromModal() {
+      closeResultModal();
+      switchNav("deposit");
+    }
+
+    function handleReceiptFileChange(input) {
+      const file = input.files && input.files[0];
+      const nameEl = document.getElementById("uploadFileNameText");
+      const previewEl = document.getElementById("receiptPreviewImg");
+
+      if (!file) {
+        nameEl.textContent = "اضغط هنا لاختيار صورة الإشعار";
+        previewEl.classList.add("hidden");
+        return;
+      }
+
+      nameEl.textContent = "تم اختيار الصورة: " + file.name;
+      const reader = new FileReader();
+      reader.onload = function () {
+        previewEl.src = reader.result;
+        previewEl.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitDepositRequest() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const amount = Number(document.getElementById("depositAmount").value);
+      const fileInput = document.getElementById("depositReceiptFile");
+      const minDep = Number(state.config.minDeposit || 2500);
+
+      if (!amount || amount < minDep) {
+        showToast(`الحد الأدنى للإيداع هو ${formatSDG(minDep)}`);
+        return;
+      }
+
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) {
+        showToast("يرجى إرفاق صورة إشعار الإيداع");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function () {
+        const req = {
+          id: "DEP-" + Date.now(),
+          userEmail: user.email,
+          userName: user.name,
+          amount,
+          receiptDataUrl: reader.result,
+          status: "قيد المراجعة",
+          date: new Date().toLocaleString("ar-EG")
+        };
+        state.deposits.unshift(req);
+        saveState();
+        document.getElementById("depositAmount").value = "";
+        fileInput.value = "";
+        document.getElementById("uploadFileNameText").textContent = "اضغط هنا لاختيار صورة الإشعار";
+        document.getElementById("receiptPreviewImg").classList.add("hidden");
+        renderDeposits();
+        showToast("تم إرسال طلب الإيداع وصورة الإشعار");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function redeemGiftCode() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const codeVal = document.getElementById("redeemCodeInput").value.trim().toUpperCase();
+      if (!codeVal) {
+        showToast("أدخل كود الهدية");
+        return;
+      }
+
+      const gift = state.giftCodes.find(g => g.code.toUpperCase() === codeVal);
+      if (!gift) {
+        showToast("كود الهدية غير صحيح");
+        return;
+      }
+
+      gift.claimedBy = gift.claimedBy || [];
+      if (gift.claimedBy.includes(user.email.toLowerCase())) {
+        showToast("لقد استخدمت هذا الكود مسبقاً");
+        return;
+      }
+
+      if (gift.claimedBy.length >= Number(gift.maxUsers)) {
+        showToast("انتهى العدد المسموح لهذا الكود");
+        return;
+      }
+
+      gift.claimedBy.push(user.email.toLowerCase());
+      user.balance = Number(user.balance) + Number(gift.amount);
+
+      state.transactions.unshift({
+        id: "GIFT-" + Date.now(),
+        userEmail: user.email,
+        type: "كود هدية VIP",
+        amount: Number(gift.amount),
+        direction: "+",
+        details: `استرداد كود الهدية (${gift.code})`,
+        date: new Date().toLocaleString("ar-EG")
+      });
+
+      saveState();
+      document.getElementById("redeemCodeInput").value = "";
+      renderAll();
+      showToast(`تمت إضافة ${formatSDG(gift.amount)} إلى رصيدك`);
+    }
+
+    function saveAmountsConfig() {
+      const tickerVal = document.getElementById("cfgTickerText").value.trim();
+      const welcomeBonus = Number(document.getElementById("cfgWelcomeBonus").value);
+      const minDeposit = Number(document.getElementById("cfgMinDeposit").value);
+      const refMinDep = Number(document.getElementById("cfgReferralMinDeposit").value);
+      const refReward = Number(document.getElementById("cfgReferralReward").value);
+      const tgPrice = Number(document.getElementById("cfgTgPrice").value);
+      const silverPrice = Number(document.getElementById("cfgSilverPrice").value);
+      const goldPrice = Number(document.getElementById("cfgGoldPrice").value);
+      const platinumPrice = Number(document.getElementById("cfgPlatinumPrice").value);
+
+      if (tickerVal) state.config.tickerText = tickerVal;
+      if (welcomeBonus >= 0) state.config.welcomeBonus = welcomeBonus;
+      if (minDeposit > 0) state.config.minDeposit = minDeposit;
+      if (refMinDep > 0) state.config.referralMinDeposit = refMinDep;
+      if (refReward >= 0) state.config.referralReward = refReward;
+      if (tgPrice > 0) {
+        state.config.tgPrice = tgPrice;
+        const tgProd = state.products.find(p => p.type === "tg");
+        if (tgProd) tgProd.price = tgPrice;
+      }
+      if (silverPrice > 0) state.config.gpTiers.silver.price = silverPrice;
+      if (goldPrice > 0) state.config.gpTiers.gold.price = goldPrice;
+      if (platinumPrice > 0) state.config.gpTiers.platinum.price = platinumPrice;
+
+      saveState();
+      renderAll();
+      showToast("تم حفظ وتحديث المبالغ والأسعار");
+    }
+
+    function addNewProduct() {
+      const title = document.getElementById("newProdTitle").value.trim();
+      const image = document.getElementById("newProdImg").value.trim();
+      const price = Number(document.getElementById("newProdPrice").value);
+
+      if (!title || !price || price <= 0) {
+        showToast("أدخل اسم المنتج وسعراً صحيحاً");
+        return;
+      }
+
+      state.products.push({
+        id: "prod-" + Date.now(),
+        type: "custom",
+        title,
+        image,
+        price
+      });
+
+      saveState();
+      document.getElementById("newProdTitle").value = "";
+      document.getElementById("newProdImg").value = "";
+      document.getElementById("newProdPrice").value = "";
+      renderProducts();
+      showToast("تمت إضافة المنتج الجديد");
+    }
+
+    function deleteProduct(prodId) {
+      state.products = state.products.filter(p => p.id !== prodId);
+      saveState();
+      renderProducts();
+      showToast("تم حذف المنتج");
+    }
+
+    function createGiftCode() {
+      const customCode = document.getElementById("giftCodeText").value.trim().toUpperCase();
+      const amount = Number(document.getElementById("giftCodeAmount").value);
+      const maxUsers = Number(document.getElementById("giftCodeMaxUsers").value);
+
+      if (!amount || amount <= 0 || !maxUsers || maxUsers < 1) {
+        showToast("أدخل مبلغ الهدية وعدد الأشخاص");
+        return;
+      }
+
+      const code = customCode || ("REST-" + Math.floor(10000 + Math.random() * 90000));
+      state.giftCodes.unshift({
+        code,
+        amount,
+        maxUsers,
+        claimedBy: []
+      });
+
+      saveState();
+      document.getElementById("giftCodeText").value = "";
+      document.getElementById("giftCodeAmount").value = "";
+      document.getElementById("giftCodeMaxUsers").value = "";
+      renderAdmin();
+      showToast("تم إضافة الهدية");
+    }
+
+    function approveDeposit(depId) {
+      const dep = state.deposits.find(d => d.id === depId);
+      if (!dep || dep.status !== "قيد المراجعة") return;
+
+      dep.status = "مقبول";
+      const targetUser = state.users.find(u => u.email.toLowerCase() === dep.userEmail.toLowerCase());
+      if (targetUser) {
+        targetUser.balance = Number(targetUser.balance) + Number(dep.amount);
+        state.transactions.unshift({
+          id: "DEP-OK-" + Date.now(),
+          userEmail: targetUser.email,
+          type: "إيداع ماي كاشي VIP",
+          amount: Number(dep.amount),
+          direction: "+",
+          details: `تأكيد إيداع ماي كاشي (${dep.id})`,
+          date: new Date().toLocaleString("ar-EG")
+        });
+        processReferralDepositReward(targetUser.email, dep.amount);
+      }
+
+      saveState();
+      renderAll();
+      showToast("تم قبول الإيداع وإضافة الرصيد");
+    }
+
+    function rejectDeposit(depId) {
+      const dep = state.deposits.find(d => d.id === depId);
+      if (!dep || dep.status !== "قيد المراجعة") return;
+      dep.status = "مرفوض";
+      saveState();
+      renderAdmin();
+      showToast("تم رفض طلب الإيداع");
+    }
+
+    function markTicketAnswered(ticketId) {
+      const t = state.tickets.find(x => x.id === ticketId);
+      if (!t) return;
+      t.status = "تم الرد والمتابعة";
+      saveState();
+      renderAll();
+      showToast("تم تحديث حالة الطلب");
+    }
+
+    function adjustUserBalance(email, delta) {
+      const u = state.users.find(x => x.email.toLowerCase() === email.toLowerCase());
+      if (!u) return;
+      u.balance = Math.max(0, Number(u.balance) + Number(delta));
+      state.transactions.unshift({
+        id: "ADJ-" + Date.now(),
+        userEmail: u.email,
+        type: "تعديل رصيد",
+        amount: Math.abs(Number(delta)),
+        direction: Number(delta) >= 0 ? "+" : "-",
+        details: "تحديث مباشر للرصيد",
+        date: new Date().toLocaleString("ar-EG")
+      });
+      saveState();
+      renderAll();
+      showToast("تم تحديث الرصيد");
+    }
+
+    function renderReferralSection() {
+      const user = getCurrentUser();
+      if (!user) return;
+      ensureUserReferralFields(user);
+
+      document.getElementById("myReferralCodeText").textContent = user.referralCode;
+      const referrals = user.referrals || [];
+      const qualifiedCount = referrals.filter(r => r.rewardClaimed).length;
+
+      document.getElementById("refCountTotal").textContent = String(referrals.length);
+      document.getElementById("refQualifiedTotal").textContent = String(qualifiedCount);
+      document.getElementById("refEarningsTotal").textContent = formatSDG(user.referralEarnings || 0);
+
+      let rankName = "مبتدئ VIP";
+      let goal = 3;
+      if (qualifiedCount >= 10) {
+        rankName = "ماسي VIP 💎";
+        goal = 10;
+      } else if (qualifiedCount >= 6) {
+        rankName = "ذهبي VIP 🏆";
+        goal = 10;
+      } else if (qualifiedCount >= 3) {
+        rankName = "فضي VIP 🥈";
+        goal = 6;
+      }
+      const pct = Math.min(100, Math.max(12, Math.round((qualifiedCount / goal) * 100)));
+      document.getElementById("refRankLabel").textContent = rankName;
+      document.getElementById("refRankProgressText").textContent = `${qualifiedCount} / ${goal} إحالات`;
+      document.getElementById("refRankProgressBar").style.width = `${pct}%`;
+
+      const refByEl = document.getElementById("referredByBanner");
+      if (user.referredByCode) {
+        refByEl.classList.remove("hidden");
+        refByEl.innerHTML = `مسجّل عبر كود الإحالة: <strong class="gold-text">${user.referredByCode}</strong>`;
+      } else {
+        refByEl.classList.add("hidden");
+      }
+
+      const listEl = document.getElementById("myReferralsList");
+      listEl.innerHTML = "";
+      if (referrals.length === 0) {
+        listEl.innerHTML = `<p class="muted">لم يسجل أحد بكود إحالتك بعد. شارك الكود لتحقيق ${formatSDG(state.config.referralReward || 7000)} لكل إيداع يتجاوز ${Number(state.config.referralMinDeposit || 15000).toLocaleString("en-US")} SDG.</p>`;
+        return;
+      }
+
+      referrals.forEach(r => {
+        const div = document.createElement("div");
+        div.className = "tx-item";
+        div.innerHTML = `
+          <div class="row">
+            <strong class="gold-text">${r.name}</strong>
+            <span class="${r.rewardClaimed ? "emerald-text" : "cyan-text"}" style="font-weight:800;">
+              ${r.rewardClaimed ? `+${formatSDG(r.rewardAmount || state.config.referralReward || 7000)}` : "بانتظار إيداع > 15,000 SDG"}
+            </span>
+          </div>
+          <div class="muted" style="margin-top:4px;font-size:12px;">${r.email} • ${r.joinedAt}</div>
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    function renderProductArtwork(prod, priceText) {
+      const fallbackSvg = prod.type === "google_play_us"
+        ? SVG_GP_VIP
+        : (prod.type === "tg" ? SVG_TG_VIP : makeCustomVipSvg(prod.title, priceText));
+
+      if (prod.image && prod.image.trim()) {
+        const safeUrl = prod.image.trim().replace(/"/g, "&quot;");
+        const encodedFallback = "data:image/svg+xml;utf8," + encodeURIComponent(fallbackSvg);
+        return `<img src="${safeUrl}" alt="${prod.title}" onerror="this.onerror=null;this.src='${encodedFallback}';" />`;
+      }
+      return fallbackSvg;
+    }
+
+    function renderProducts() {
+      const container = document.getElementById("productsContainer");
+      container.innerHTML = "";
+
+      state.products.forEach(prod => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        if (prod.type === "google_play_us") {
+          const selected = prod.selectedTier || "silver";
+          const tiers = state.config.gpTiers;
+          const activePrice = Number((tiers[selected] || tiers.silver).price);
+
+          card.innerHTML = `
+            <div class="product-banner">${renderProductArtwork(prod, formatSDG(activePrice))}</div>
+            <div class="row">
+              <div class="row" style="justify-content:flex-start;gap:0;">
+                <h3 class="gold-text" style="margin:0;">${prod.title}</h3>
+                <span class="vip-pill">VIP</span>
+              </div>
+              ${state.isAdminLoggedIn ? `<button type="button" class="btn btn-danger" style="width:auto;min-height:32px;margin:0;padding:4px 10px;font-size:11px;" onclick="deleteProduct('${prod.id}')">حذف</button>` : ""}
+            </div>
+            <p class="muted" style="margin:6px 0 10px;"><span class="cyan-text">اختر مستوى الحساب:</span></p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;">
+              ${Object.entries(tiers).map(([key, t]) => `
+                <button type="button" class="tier-btn ${selected === key ? "active" : ""}" onclick="selectGpTier('${prod.id}', '${key}')">
+                  <div>${t.label}</div>
+                  <div style="margin-top:4px;font-size:12px;">${Number(t.price).toLocaleString("en-US")} SDG</div>
+                </button>
+              `).join("")}
+            </div>
+            <button type="button" class="btn btn-gold" onclick="buyProduct('${prod.id}')">
+              شراء الآن — ${formatSDG(activePrice)}
+            </button>
+          `;
+        } else {
+          const priceVal = prod.type === "tg" ? Number(state.config.tgPrice) : Number(prod.price);
+          card.innerHTML = `
+            <div class="product-banner">${renderProductArtwork(prod, formatSDG(priceVal))}</div>
+            <div class="row">
+              <div class="row" style="justify-content:flex-start;gap:0;">
+                <h3 class="gold-text" style="margin:0;">${prod.title}</h3>
+                <span class="vip-pill">VIP</span>
+              </div>
+              ${state.isAdminLoggedIn ? `<button type="button" class="btn btn-danger" style="width:auto;min-height:32px;margin:0;padding:4px 10px;font-size:11px;" onclick="deleteProduct('${prod.id}')">حذف</button>` : ""}
+            </div>
+            <div class="emerald-text" style="font-size:18px;font-weight:900;margin:8px 0;">
+              ${formatSDG(priceVal)}
+            </div>
+            <button type="button" class="btn btn-gold" onclick="buyProduct('${prod.id}')">شراء الآن</button>
+          `;
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderDeposits() {
+      const user = getCurrentUser();
+      document.getElementById("minDepositLabel").textContent = Number(state.config.minDeposit || 2500).toLocaleString("en-US");
+      const listEl = document.getElementById("myDepositsList");
+      listEl.innerHTML = "";
+
+      if (!user) return;
+      const mine = state.deposits.filter(d => d.userEmail.toLowerCase() === user.email.toLowerCase());
+      if (mine.length === 0) {
+        listEl.innerHTML = `<p class="muted">لا توجد طلبات إيداع حتى الآن.</p>`;
+        return;
+      }
+
+      mine.forEach(d => {
+        const div = document.createElement("div");
+        div.className = "tx-item";
+        div.innerHTML = `
+          <div class="row">
+            <strong class="emerald-text">${formatSDG(d.amount)}</strong>
+            <span class="gold-text">${d.status}</span>
+          </div>
+          <div class="muted" style="margin-top:4px;">${d.date}</div>
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    function renderTransactions() {
+      const user = getCurrentUser();
+      const listEl = document.getElementById("transactionsList");
+      listEl.innerHTML = "";
+      if (!user) return;
+
+      const mine = state.transactions.filter(t => t.userEmail.toLowerCase() === user.email.toLowerCase());
+      if (mine.length === 0) {
+        listEl.innerHTML = `<p class="muted">لا توجد معاملات مسجلة بعد.</p>`;
+        return;
+      }
+
+      mine.forEach(t => {
+        const div = document.createElement("div");
+        div.className = "tx-item";
+        const colorClass = t.direction === "+" ? "emerald-text" : "gold-text";
+        div.innerHTML = `
+          <div class="row">
+            <strong class="cyan-text">${t.type}</strong>
+            <span class="${colorClass}" style="font-weight:800;">${t.direction}${formatSDG(t.amount)}</span>
+          </div>
+          <div class="muted" style="margin-top:4px;">${t.details}</div>
+          <div class="muted" style="font-size:11px;margin-top:2px;">${t.date}</div>
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    function renderAdmin() {
+      document.getElementById("nav-admin").classList.toggle("hidden", !state.isAdminLoggedIn);
+      document.getElementById("adminDashboard").classList.toggle("hidden", !state.isAdminLoggedIn);
+      if (!state.isAdminLoggedIn) return;
+
+      document.getElementById("cfgTickerText").value = state.config.tickerText || "";
+      document.getElementById("cfgWelcomeBonus").value = state.config.welcomeBonus;
+      document.getElementById("cfgMinDeposit").value = state.config.minDeposit;
+      document.getElementById("cfgReferralMinDeposit").value = state.config.referralMinDeposit || 15000;
+      document.getElementById("cfgReferralReward").value = state.config.referralReward || 7000;
+      document.getElementById("cfgTgPrice").value = state.config.tgPrice;
+      document.getElementById("cfgSilverPrice").value = state.config.gpTiers.silver.price;
+      document.getElementById("cfgGoldPrice").value = state.config.gpTiers.gold.price;
+      document.getElementById("cfgPlatinumPrice").value = state.config.gpTiers.platinum.price;
+
+      const giftsEl = document.getElementById("adminGiftCodesList");
+      giftsEl.innerHTML = "";
+      state.giftCodes.forEach(g => {
+        const used = (g.claimedBy || []).length;
+        const div = document.createElement("div");
+        div.className = "tx-item";
+        div.innerHTML = `
+          <div class="row">
+            <strong class="gold-text">${g.code}</strong>
+            <span class="emerald-text">${formatSDG(g.amount)}</span>
+          </div>
+          <div class="muted" style="margin-top:4px;">المستخدمون: ${used} / ${g.maxUsers}</div>
+        `;
+        giftsEl.appendChild(div);
+      });
+
+      const ticketsAdminEl = document.getElementById("adminTicketsList");
+      if (ticketsAdminEl) {
+        ticketsAdminEl.innerHTML = "";
+        if (!state.tickets || state.tickets.length === 0) {
+          ticketsAdminEl.innerHTML = `<p class="muted">لا توجد طلبات متابعة حالياً.</p>`;
+        } else {
+          state.tickets.forEach(t => {
+            const div = document.createElement("div");
+            div.className = "tx-item";
+            div.innerHTML = `
+              <div class="row">
+                <strong class="gold-text">${t.ref} — ${t.userName}</strong>
+                <span class="cyan-text">${t.status}</span>
+              </div>
+              <div style="margin:6px 0;">${t.details}</div>
+              <button type="button" class="btn btn-emerald" style="margin-top:6px;padding:8px;" onclick="markTicketAnswered('${t.id}')">تأكيد الرد والمتابعة</button>
+            `;
+            ticketsAdminEl.appendChild(div);
+          });
+        }
+      }
+
+      const depEl = document.getElementById("adminDepositsList");
+      depEl.innerHTML = "";
+      if (state.deposits.length === 0) {
+        depEl.innerHTML = `<p class="muted">لا توجد طلبات إيداع حالياً.</p>`;
+      } else {
+        state.deposits.forEach(d => {
+          const div = document.createElement("div");
+          div.className = "tx-item";
+          div.innerHTML = `
+            <div class="row">
+              <strong>${d.userName} (${d.userEmail})</strong>
+              <span class="gold-text">${d.status}</span>
+            </div>
+            <div style="margin:6px 0;">المبلغ: <strong class="emerald-text">${formatSDG(d.amount)}</strong></div>
+            ${d.receiptDataUrl ? `<img src="${d.receiptDataUrl}" style="width:100%;max-height:170px;object-fit:contain;border-radius:10px;margin:6px 0;background:#000;" />` : ""}
+            ${d.status === "قيد المراجعة" ? `
+              <div class="row" style="margin-top:8px;">
+                <button type="button" class="btn btn-emerald" style="margin:0;" onclick="approveDeposit('${d.id}')">قبول وإضافة الرصيد</button>
+                <button type="button" class="btn btn-danger" style="margin:0;" onclick="rejectDeposit('${d.id}')">رفض</button>
+              </div>
+            ` : ""}
+          `;
+          depEl.appendChild(div);
+        });
+      }
+
+      const usersEl = document.getElementById("adminUsersList");
+      usersEl.innerHTML = "";
+      state.users.forEach(u => {
+        ensureUserReferralFields(u);
+        const div = document.createElement("div");
+        div.className = "tx-item";
+        div.innerHTML = `
+          <div class="row">
+            <div>
+              <strong class="gold-text">${u.name}</strong> <span class="vip-pill">${u.referralCode}</span>
+              <div class="cyan-text" style="font-size:12px;">${u.email}</div>
+            </div>
+            <div class="emerald-text" style="font-weight:800;">${formatSDG(u.balance)}</div>
+          </div>
+          <div class="row" style="margin-top:8px;">
+            <button type="button" class="btn btn-emerald" style="margin:0;padding:8px;" onclick="adjustUserBalance('${u.email}', 5000)">+5,000</button>
+            <button type="button" class="btn btn-gold" style="margin:0;padding:8px;" onclick="adjustUserBalance('${u.email}', 25000)">+25,000</button>
+            <button type="button" class="btn btn-danger" style="margin:0;padding:8px;" onclick="adjustUserBalance('${u.email}', -5000)">-5,000</button>
+          </div>
+        `;
+        usersEl.appendChild(div);
+      });
+    }
+
+    function renderBannerAndTicker() {
+      const minDep = Number(state.config.referralMinDeposit || 15000).toLocaleString("en-US");
+      const rewardAmt = Number(state.config.referralReward || 7000).toLocaleString("en-US");
+      const descEl = document.getElementById("promoBannerDesc");
+      if (descEl) {
+        descEl.innerHTML = `شارك كود إحالتك مع أي شخص: إذا سجل بكودك وعمل إيداعاً بأكثر من <strong class="gold-text">${minDep} SDG</strong> يصلك <strong class="emerald-text">${rewardAmt} SDG</strong> مباشرة.`;
+      }
+      const tickerEl = document.getElementById("vipTickerText");
+      if (tickerEl) {
+        tickerEl.textContent = state.config.tickerText || `✦ مكافأة إحالة فورية ${rewardAmt} SDG لكل شخص يسجل بكودك ويعمل إيداعاً بأكثر من ${minDep} SDG ✦ إيداع ماي كاشي 401229900 باسم فضل الله ✦ تسليم سريع عبر @webroky ✦`;
+      }
+    }
+
+    function renderAll() {
+      renderBannerAndTicker();
+      const user = getCurrentUser();
+      if (user) {
+        document.getElementById("userDisplayName").textContent = user.name;
+        document.getElementById("userDisplayEmail").textContent = user.email;
+        document.getElementById("homeBalance").textContent = formatSDG(user.balance);
+      }
+      renderProducts();
+      renderDeposits();
+      renderReferralSection();
+      renderTransactions();
+      renderAiSection();
+      renderAdmin();
+    }
+
+    renderBannerAndTicker();
+    switchAuthTab("login");
+  </script>
+</body>
+</html>
